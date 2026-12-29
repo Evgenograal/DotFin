@@ -1,4 +1,4 @@
-﻿namespace DotFin.Models
+﻿namespace DotFinData.Models
 {
     public class SavingTransaction
     {

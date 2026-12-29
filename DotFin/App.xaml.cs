@@ -1,12 +1,16 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using DotFinData.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace DotFin
 {
     public partial class App : Application
     {
-        public App()
+        public App(IDbContextFactory<AppDbContext> dbFactory)
         {
             InitializeComponent();
+
+            using var db = dbFactory.CreateDbContext();
+            db.Database.Migrate();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

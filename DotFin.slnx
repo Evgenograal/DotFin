@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="DotFin/DotFin.csproj" />
+  <Project Path="DotFin.Data/DotFinData.csproj" Id="ed274c2c-a352-4f1c-84f8-a75a7cbf242e" />
+  <Project Path="DotFin/DotFin.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

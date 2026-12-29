@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using DotFinData.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace DotFin
 {
@@ -14,6 +16,9 @@ namespace DotFin
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            var dbPath = Path.Combine(FileSystem.AppDataDirectory, "dotfin.db");
+            builder.Services.AddDbContextFactory<AppDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
 
 #if DEBUG
     		builder.Logging.AddDebug();
