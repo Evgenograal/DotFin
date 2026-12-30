@@ -6,7 +6,7 @@
         public string Name { get; set; } = string.Empty;
         public decimal TargetAmount { get; set; }
         public DateOnly? Deadline { get; set; }
-        public decimal CurrentAmount => Transactions.Sum(t => t.Amount);
+        public decimal CurrentAmount { get; set; }
 
         public ICollection<SavingTransactionDto> Transactions { get; set; } = new List<SavingTransactionDto>();
     }

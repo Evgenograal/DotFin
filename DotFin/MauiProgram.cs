@@ -1,4 +1,5 @@
-﻿using DotFinData.Data;
+﻿using DotFin.Services;
+using DotFinData.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -20,6 +21,7 @@ namespace DotFin
             var dbPath = Path.Combine(FileSystem.AppDataDirectory, "dotfin.db");
             builder.Services.AddDbContextFactory<AppDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
 
+            builder.Services.AddSingleton<SavingsService>();
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
