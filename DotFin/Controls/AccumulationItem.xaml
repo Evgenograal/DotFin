@@ -3,6 +3,52 @@
              x:Class="DotFin.Controls.AccumulationItem"
              x:Name="root">
 
-    
+    <Border Padding="16" 
+            StrokeShape="RoundRectangle 16"
+            StrokeThickness="1"
+            Stroke="#2A2A2A"
+            BackgroundColor="#1E1E1E">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding TapCommand, Source={x:Reference root}}"
+                                  CommandParameter="{Binding CommandParameter, Source={x:Reference root}}" />
+        </Border.GestureRecognizers>
+
+        <VerticalStackLayout Spacing="10">
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Text="{Binding Title, Source={x:Reference root}}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       LineBreakMode="TailTruncation"/>
+                <Label Grid.Column="1"
+                       Text="{Binding ProgressPercentText, Source={x:Reference root}}"
+                       FontSize="14"
+                       TextColor="#A0A0A0"/>
+            </Grid>
+
+            <ProgressBar Progress="{Binding Progress, Source={x:Reference root}}"
+                         ProgressColor="#4CAF50"/>
+
+            <Grid ColumnDefinitions="*, Auto">
+                <Label FontSize="13" TextColor="#CCCCCC">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{Binding CurrentAmount, Source={x:Reference root}}"
+                                  FontAttributes="Bold"
+                                  TextColor="White"/>
+                            <Span Text=" / "/>
+                            <Span Text="{Binding TargetAmmount, Source={x:Reference root}}"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label Grid.Column="1"
+                       Text="{Binding DeadlineText, Source={x:Reference root}}"
+                       FontSize="12"
+                       TextColor="#888888"/>
+            </Grid>
+        </VerticalStackLayout>
+        
+    </Border>
     
 </ContentView>
